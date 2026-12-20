@@ -23,18 +23,18 @@ class TypeFluxIMEService : InputMethodService() {
     override fun onCreateInputView(): View {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#0B0D12"))
+            setBackgroundColor(Color.parseColor("#0B0E14"))
             setPadding(24, 20, 24, 24)
         }
 
         val header = TextView(this).apply {
             text = "TypeFlux Keyboard • Offline & Private"
-            setTextColor(Color.parseColor("#38BDF8"))
+            setTextColor(Color.parseColor("#F59E42"))
             textSize = 13f
         }
         statusLabel = TextView(this).apply {
             text = "Ready"
-            setTextColor(Color.parseColor("#94A3B8"))
+            setTextColor(Color.parseColor("#98A2B3"))
             textSize = 12f
         }
 
@@ -45,12 +45,12 @@ class TypeFluxIMEService : InputMethodService() {
         }
 
         val btnClipboard = Button(this).apply {
-            text = "Type Clipboard"
+            text = "Clipboard"
             setOnClickListener { startTypingFromClipboard() }
         }
-        val btnTamilSample = Button(this).apply {
-            text = "தமிழ்"
-            setOnClickListener { startTypingText("வணக்கம்! TypeFlux.") }
+        val btnSaved = Button(this).apply {
+            text = "Saved"
+            setOnClickListener { startTypingSavedSnippet() }
         }
         val btnStop = Button(this).apply {
             text = "STOP"
@@ -60,13 +60,28 @@ class TypeFluxIMEService : InputMethodService() {
         }
 
         row.addView(btnClipboard)
-        row.addView(btnTamilSample)
+        row.addView(btnSaved)
         row.addView(btnStop)
 
         root.addView(header)
         root.addView(statusLabel)
         root.addView(row)
         return root
+    }
+
+    private fun getDelayMs(): Long {
+        val prefs = getSharedPreferences("typeflux_prefs", MODE_PRIVATE)
+        return prefs.getInt("delay_ms", 35).toLong()
+    }
+
+    private fun startTypingSavedSnippet() {
+        val prefs = getSharedPreferences("typeflux_prefs", MODE_PRIVATE)
+        val saved = prefs.getString("saved_snippet", "").orEmpty()
+        if (saved.isEmpty()) {
+            statusLabel?.text = "No saved snippet"
+            return
+        }
+        startTypingText(saved, getDelayMs())
     }
 
     private fun startTypingFromClipboard() {
@@ -76,10 +91,10 @@ class TypeFluxIMEService : InputMethodService() {
             statusLabel?.text = "Clipboard is empty"
             return
         }
-        startTypingText(clipText)
+        startTypingText(clipText, getDelayMs())
     }
 
-    private fun startTypingText(text: String, delayMs: Long = 35L) {
+    private fun startTypingText(text: String, delayMs: Long) {
         if (isTyping.get()) return
         isTyping.set(true)
         stopRequested.set(false)
