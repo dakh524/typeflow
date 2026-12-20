@@ -17,6 +17,11 @@ fn get_typing_status(state: State<AppState>) -> TypingStatus {
 }
 
 #[tauri::command]
+fn set_license_activated_cmd(state: State<AppState>, active: bool) {
+    state.engine.set_license_activated(active);
+}
+
+#[tauri::command]
 fn update_hotkey_config_cmd(state: State<AppState>, config: TypingConfig) {
     state.engine.update_latest_config(config);
 }
@@ -72,6 +77,7 @@ pub fn run() {
         .manage(AppState { engine })
         .invoke_handler(tauri::generate_handler![
             get_typing_status,
+            set_license_activated_cmd,
             update_hotkey_config_cmd,
             preview_typing,
             start_typing_cmd,

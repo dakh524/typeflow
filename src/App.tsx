@@ -129,7 +129,8 @@ export function App() {
       .then(setPreview)
       .catch(() => {});
     invoke("update_hotkey_config_cmd", { config: cfg }).catch(() => {});
-  }, [text, mode, minDelayMs, maxDelayMs, punctPauseMs, typoRatePct, stripLeadingIndent, countdownSecs, targetHwnd]);
+    invoke("set_license_activated_cmd", { active: Boolean(activatedKey) }).catch(() => {});
+  }, [text, mode, minDelayMs, maxDelayMs, punctPauseMs, typoRatePct, stripLeadingIndent, countdownSecs, targetHwnd, activatedKey]);
 
   const applyProfile = (preset: "human" | "code" | "tamil" | "clean") => {
     if (preset === "human") {
@@ -534,9 +535,9 @@ export function App() {
             type="button"
             className="primary"
             onClick={handleStart}
-            disabled={isActive || !text.trim()}
+            disabled={isActive || !text.trim() || !activatedKey}
           >
-            Start Typing
+            {activatedKey ? "Start Typing" : "Activate License to Start"}
           </button>
           {status.state === "paused" ? (
             <button type="button" onClick={handleResume}>

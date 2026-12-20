@@ -77,6 +77,7 @@ pub struct EngineState {
     status: AtomicU8,
     stop_requested: AtomicBool,
     pause_requested: AtomicBool,
+    license_activated: AtomicBool,
     typed_chars: AtomicU64,
     total_chars: AtomicU64,
     last_error: Mutex<Option<String>>,
@@ -89,6 +90,7 @@ impl EngineState {
             status: AtomicU8::new(STATE_IDLE),
             stop_requested: AtomicBool::new(false),
             pause_requested: AtomicBool::new(false),
+            license_activated: AtomicBool::new(false),
             typed_chars: AtomicU64::new(0),
             total_chars: AtomicU64::new(0),
             last_error: Mutex::new(None),
@@ -104,6 +106,14 @@ impl EngineState {
                 countdown_secs: 0,
             }),
         })
+    }
+
+    pub fn set_license_activated(&self, active: bool) {
+        self.license_activated.store(active, Ordering::SeqCst);
+    }
+
+    pub fn is_license_activated(&self) -> bool {
+        self.license_activated.load(Ordering::SeqCst)
     }
 
     pub fn update_latest_config(&self, config: TypingConfig) {
@@ -519,6 +529,11 @@ fn send_character(_ch: char) -> Result<(), String> {
 }
 
 pub fn start_typing(engine: Arc<EngineState>, config: TypingConfig) -> Result<(), String> {
+    if !engine.is_license_activated() {
+        let msg = "License required: Activate your TFLUX-XXXX key (₹99 Lifetime) to start typing.".to_string();
+        engine.set_error(msg.clone());
+        return Err(msg);
+    }
     let cur = engine.status.load(Ordering::SeqCst);
     if cur == STATE_RUNNING || cur == STATE_PAUSED || cur == STATE_COUNTDOWN {
         return Err("Typing session is already active".to_string());

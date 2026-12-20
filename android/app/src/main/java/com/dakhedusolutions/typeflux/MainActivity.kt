@@ -3,6 +3,7 @@ package com.dakhedusolutions.typeflux
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
@@ -20,6 +21,7 @@ class MainActivity : Activity() {
 
     private val prefsName = "typeflux_prefs"
     private val verifyUrl = "https://fewbslujchysmvetkwqq.supabase.co/functions/v1/verify-license"
+    private val buyUrl = "https://rzp.io/rzp/5dzDWEe"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,14 +42,18 @@ class MainActivity : Activity() {
             setTextColor(Color.WHITE)
         }
         val subtitle = TextView(this).apply {
-            text = "Offline Android IME Keyboard • Tamil & Unicode"
+            text = "Offline Android IME Keyboard • Tamil & Unicode • v1.1"
             setTextColor(Color.parseColor("#98A2B3"))
             setPadding(0, 8, 0, 28)
         }
 
         val licenseStatus = TextView(this).apply {
             val activeKey = prefs.getString("license_key", null)
-            text = if (activeKey != null) "Lifetime Activated ($activeKey)" else "Enter TFLUX-XXXX License Key (₹99 Lifetime)"
+            text = if (activeKey != null) {
+                "Lifetime Activated ($activeKey)"
+            } else {
+                "Locked — Activate your TFLUX-XXXX key to unlock auto-typing"
+            }
             setTextColor(if (activeKey != null) Color.parseColor("#34D399") else Color.parseColor("#F59E42"))
             setPadding(0, 0, 0, 12)
         }
@@ -87,12 +93,22 @@ class MainActivity : Activity() {
                                 licenseStatus.setTextColor(Color.parseColor("#34D399"))
                             } else {
                                 licenseStatus.text = json.optString("error", "Activation failed")
+                                licenseStatus.setTextColor(Color.parseColor("#F87171"))
                             }
                         }
                     } catch (e: Exception) {
                         runOnUiThread { licenseStatus.text = "Network error: ${e.message}" }
                     }
                 }.start()
+            }
+        }
+
+        val btnBuy = Button(this).apply {
+            text = "Buy ₹99 Lifetime Key"
+            setBackgroundColor(Color.parseColor("#181D2A"))
+            setTextColor(Color.parseColor("#F59E42"))
+            setOnClickListener {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(buyUrl)))
             }
         }
 
@@ -139,6 +155,7 @@ class MainActivity : Activity() {
         layout.addView(licenseStatus)
         layout.addView(keyInput)
         layout.addView(btnActivate)
+        layout.addView(btnBuy)
         layout.addView(snippetInput)
         layout.addView(delayInput)
         layout.addView(btnSaveSettings)
