@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "TypeFlux — Smart Typing by DAKH EDU SOLUTIONS",
+  "version": "1.0.0",
+  "description": "100% offline browser typing productivity & accessibility extension with Unicode and Tamil (தமிழ்) support.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open TypeFlux Floating Panel"
+  }
+}

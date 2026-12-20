@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "windows": {
+      "webview2InstallationMode": {
+        "type": "offlineInstaller"
+      }
+    }
+  }
+}

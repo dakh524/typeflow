@@ -1,0 +1,8 @@
+node_modules/
+dist/
+website/node_modules/
+website/dist/
+src-tauri/target/
+src-tauri/msix-stage/dakh-type.exe
+*.msix
+.DS_Store
