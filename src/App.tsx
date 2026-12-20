@@ -30,6 +30,22 @@ interface Snippet {
 }
 
 const SNIPPETS_KEY = "typeflux_snippets_v1";
+const DEVICE_ID_KEY = "typeflux_device_id_v1";
+const LICENSE_KEY = "typeflux_license_v1";
+const VERIFY_ENDPOINT = "https://fewbslujchysmvetkwqq.supabase.co/functions/v1/verify-license";
+const BUY_URL = "https://rzp.io/rzp/5dzDWEe";
+
+function getOrCreateDeviceId(): string {
+  try {
+    const existing = localStorage.getItem(DEVICE_ID_KEY);
+    if (existing) return existing;
+    const generated = `WIN-${crypto.randomUUID().slice(0, 12).toUpperCase()}`;
+    localStorage.setItem(DEVICE_ID_KEY, generated);
+    return generated;
+  } catch {
+    return "WIN-LOCAL-DEVICE";
+  }
+}
 
 export function App() {
   const [text, setText] = useState(
@@ -53,6 +69,16 @@ export function App() {
   });
   const [preview, setPreview] = useState<TypingPreview | null>(null);
   const [uiError, setUiError] = useState<string | null>(null);
+  const [licenseInput, setLicenseInput] = useState("");
+  const [licenseBusy, setLicenseBusy] = useState(false);
+  const [licenseMsg, setLicenseMsg] = useState<string | null>(null);
+  const [activatedKey, setActivatedKey] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(LICENSE_KEY);
+    } catch {
+      return null;
+    }
+  });
   const [snippetTitle, setSnippetTitle] = useState("");
   const [snippets, setSnippets] = useState<Snippet[]>(() => {
     try {
@@ -147,6 +173,33 @@ export function App() {
     }
   };
 
+  const handleActivateLicense = async () => {
+    const key = licenseInput.trim().toUpperCase();
+    if (!key) return;
+    setLicenseBusy(true);
+    setLicenseMsg(null);
+    try {
+      const res = await fetch(VERIFY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ license_key: key, device_id: getOrCreateDeviceId() }),
+      });
+      const data = await res.json();
+      if (res.ok && data.valid) {
+        localStorage.setItem(LICENSE_KEY, key);
+        setActivatedKey(key);
+        setLicenseInput("");
+        setLicenseMsg("Lifetime License activated! Offline use unlocked.");
+      } else {
+        setLicenseMsg(data.error || "Invalid license key.");
+      }
+    } catch {
+      setLicenseMsg("Could not reach license server. Check your internet connection for one-time activation.");
+    } finally {
+      setLicenseBusy(false);
+    }
+  };
+
   const handleLoadClipboard = async () => {
     setUiError(null);
     try {
@@ -223,6 +276,54 @@ export function App() {
       {(uiError || status.last_error) && (
         <div className="alert error">{uiError || status.last_error}</div>
       )}
+
+      <section className="card" style={{ padding: "12px 16px" }}>
+        {activatedKey ? (
+          <div className="row-between" style={{ fontSize: "0.85rem" }}>
+            <span style={{ color: "#3fb950", fontWeight: 600 }}>
+              Lifetime License Activated ({activatedKey})
+            </span>
+            <span style={{ color: "#8b949e" }}>100% Offline Ready</span>
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <div className="row-between" style={{ flexWrap: "wrap" }}>
+              <input
+                type="text"
+                value={licenseInput}
+                onChange={(e) => setLicenseInput(e.target.value)}
+                placeholder="Enter License Key (TFLUX-XXXX-XXXX-XXXX)..."
+                style={{ flex: 1, minWidth: "220px" }}
+                disabled={licenseBusy}
+              />
+              <button
+                type="button"
+                className="primary"
+                onClick={handleActivateLicense}
+                disabled={licenseBusy || !licenseInput.trim()}
+              >
+                {licenseBusy ? "Verifying..." : "Activate"}
+              </button>
+              <a
+                href={BUY_URL}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  color: "#58a6ff",
+                  fontSize: "0.82rem",
+                  textDecoration: "none",
+                  padding: "0 6px",
+                }}
+              >
+                Buy ₹99 Key
+              </a>
+            </div>
+            {licenseMsg && (
+              <div style={{ fontSize: "0.8rem", color: "#f0883e" }}>{licenseMsg}</div>
+            )}
+          </div>
+        )}
+      </section>
 
       <section className="card">
         <div className="row-between">

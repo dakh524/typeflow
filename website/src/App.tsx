@@ -22,7 +22,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#090b10] text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#0B0E14] text-[#F5F7FA]">
       <Navbar currentPage={page} onNavigate={handleNavigate} />
       <main className="flex-1">
         {page === "home" && <HomePage onNavigate={handleNavigate} />}

@@ -8,7 +8,7 @@
   <Identity
     Name="DAKHEDUSOLUTIONS.TypeFlux"
     Publisher="CN=D12C7639-B7C9-4969-B3F2-C144B783D93E"
-    Version="1.1.1.0"
+    Version="1.2.0.0"
     ProcessorArchitecture="x64" />
 
   <Properties>

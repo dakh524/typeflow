@@ -1,286 +1,369 @@
 import {
-  ShieldCheck,
-  Languages,
-  Code2,
-  Keyboard,
   Zap,
+  ShieldCheck,
+  Gift,
   Monitor,
-  Smartphone,
+  Play,
+  Edit3,
+  AppWindow,
+  Code2,
+  Gauge,
+  Power,
+  Award,
   Check,
-  ArrowRight,
+  Smartphone,
 } from "lucide-react";
 import { TypingDemo } from "../components/TypingDemo";
-import { PRICING_PLANS, MONETIZATION_CONFIG } from "../config/pricing";
+import { ComparisonTable } from "../components/ComparisonTable";
+import { FaqAccordion } from "../components/FaqAccordion";
 import { PageId } from "../components/Navbar";
 
 export function HomePage({ onNavigate }: { onNavigate: (page: PageId, hash?: string) => void }) {
   return (
-    <div className="space-y-28 pb-24">
-      {/* Hero */}
-      <section className="relative border-b border-white/[0.06] pt-16 pb-20">
+    <div className="overflow-x-hidden bg-[#0B0E14] text-[#F5F7FA]">
+      {/* 1. 3D Cinematic Dark Hero — Full Viewport Width & Height, 45:55 Split */}
+      <section className="relative flex min-h-[calc(100svh-var(--navbar-height))] w-full items-center py-10 lg:py-12">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.03]"
+          className="pointer-events-none absolute inset-0"
           style={{
-            backgroundImage:
-              "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
+            background:
+              "radial-gradient(45% 55% at 72% 35%, rgba(245, 158, 66, 0.14) 0%, transparent 70%), radial-gradient(40% 50% at 18% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 70%)",
           }}
         />
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[600px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Smart Typing. Seamless Productivity.
+
+        <div className="relative grid w-full items-center gap-10 px-5 lg:grid-cols-[45fr_55fr] lg:gap-12 lg:px-[4.5%]">
+          {/* Left Copy (45%) */}
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#121620] px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1]">
+              <Monitor className="h-3.5 w-3.5 text-[#F59E42]" />
+              Windows Productivity Tool
             </div>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl sm:leading-[1.08]">
-              Native keystroke automation,{" "}
-              <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
-                without the cloud.
-              </span>
+            <h1 className="mt-5 text-[clamp(2.35rem,4.2vw,4.25rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+              Automate Typing.
+              <br />
+              <span className="text-[#F59E42]">Save Time.</span> Stay Focused.
             </h1>
 
-            <p className="mt-5 text-base leading-relaxed text-zinc-400">
-              TypeFlux by DAKH EDU SOLUTIONS injects saved templates, Tamil &amp; Unicode text, and
-              formatted code directly into your chosen Windows application—with zero telemetry,
-              focus-loss protection, and a hardware-level{" "}
-              <kbd className="rounded border border-white/10 bg-zinc-900 px-1.5 py-0.5 text-xs text-zinc-200">
-                Shift + Esc
-              </kbd>{" "}
-              kill switch.
+            <p className="mt-5 max-w-[52ch] text-[clamp(0.95rem,1.15vw,1.125rem)] leading-[1.65] text-[#98A2B3]">
+              A lightweight, offline tool to insert templates, Tamil text, code and repetitive
+              content into any Windows application with natural, human-like typing.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#download"
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#F59E42] px-5 py-3 text-sm font-semibold text-[#0B0E14] shadow-lg shadow-[#F59E42]/20 transition hover:bg-[#F7AE5C]"
               >
-                Windows &amp; Android
-                <ArrowRight className="h-4 w-4" />
+                <Monitor className="h-4 w-4" />
+                Download for Windows
               </a>
               <a
-                href="#pricing"
-                className="rounded-lg border border-white/[0.1] bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.07] transition"
+                href="#demo"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.14] bg-[#121620] px-5 py-3 text-sm font-semibold text-white transition hover:border-white/[0.25] hover:bg-[#181D2A]"
               >
-                View Pricing (Free)
+                <Play className="h-3.5 w-3.5 text-[#F59E42]" />
+                Try Live Demo
               </a>
+            </div>
+
+            {/* 4 Compact Benefit Icons */}
+            <div className="mt-9 grid grid-cols-4 gap-3 border-t border-white/[0.07] pt-6 text-center sm:text-left">
+              {[
+                { icon: Zap, label: "Works Offline" },
+                { textIcon: "அ", label: "Tamil & Unicode" },
+                { icon: ShieldCheck, label: "Privacy Focused" },
+                { icon: Gift, label: "₹99 One-Time" },
+              ].map((b) => (
+                <div key={b.label} className="flex flex-col items-center gap-1.5 sm:items-start">
+                  {b.icon ? (
+                    <b.icon className="h-4 w-4 text-[#F59E42]" />
+                  ) : (
+                    <span className="text-sm font-bold leading-4 text-[#F59E42]">{b.textIcon}</span>
+                  )}
+                  <span className="text-[11px] leading-tight text-[#98A2B3]">{b.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div id="demo" className="lg:col-span-6">
+          {/* Right 3D Laptop Interactive Showcase (55%) */}
+          <div id="demo" className="w-full min-w-0">
             <TypingDemo />
           </div>
         </div>
       </section>
 
-      {/* Bento Features */}
-      <section id="features" className="mx-auto max-w-5xl px-4">
-        <div className="mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-sky-400">Architecture</p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Engineered for precision and safety
-          </h2>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              icon: Languages,
-              title: "Unicode & Tamil (தமிழ்)",
-              desc: "UTF-16 SendInput injection types Tamil, English, and multilingual scripts regardless of active keyboard layout.",
-            },
-            {
-              icon: Code2,
-              title: "Code & Multiline Mode",
-              desc: "Normalizes CRLF/LF and preserves tabs and indentation cleanly for editors and documentation.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "100% Offline & Private",
-              desc: "Zero cloud sync, zero accounts, and zero keystroke logging. Everything stays on your machine.",
-            },
-            {
-              icon: Zap,
-              title: "Adjustable Rhythm",
-              desc: "Configure min/max millisecond delays and natural punctuation pauses to match your workflow.",
-            },
-            {
-              icon: Monitor,
-              title: "Target Window Lock",
-              desc: "Bind typing to a specific window handle; execution halts automatically if focus leaves.",
-            },
-            {
-              icon: Keyboard,
-              title: "Global Emergency Stop",
-              desc: "Dedicated Win32 Shift + Esc hotkey listener stops typing instantaneously at any moment.",
-            },
-          ].map((f) => (
-            <div
-              key={f.title}
-              className="rounded-xl border border-white/[0.07] bg-[#0B0D12] p-5 transition hover:border-white/[0.15]"
-            >
-              <f.icon className="h-5 w-5 text-sky-400" />
-              <h3 className="mt-4 text-base font-semibold text-white">{f.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{f.desc}</p>
+      {/* 2. Verified Trust & Architecture Strip */}
+      <section className="w-full px-5 py-6 lg:px-[4.5%]">
+        <div className="grid grid-cols-2 divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-[#121620]/85 px-6 py-5 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="flex items-center gap-3 py-2 sm:py-0 sm:pr-4">
+            <Award className="h-6 w-6 shrink-0 text-[#F59E42]" />
+            <div>
+              <p className="text-[11px] text-[#98A2B3]">Built by</p>
+              <p className="text-xs font-bold tracking-wide text-white">DAKH EDU SOLUTIONS</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Downloads */}
-      <section id="download" className="mx-auto max-w-5xl px-4">
-        <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-sky-400">Releases</p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Desktop &amp; Mobile
-          </h2>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-white/[0.08] bg-[#0B0D12] p-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Monitor className="h-5 w-5 text-sky-400" />
-                <h3 className="text-lg font-semibold text-white">Windows 10 / 11</h3>
-              </div>
-              <span className="rounded-md border border-amber-500/20 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">
-                Coming Soon
-              </span>
-            </div>
-            <p className="mt-3 text-sm text-zinc-400">
-              Completing Microsoft Store MSIX certification for native Smart App Control trust.
-            </p>
-            <button
-              type="button"
-              disabled
-              className="mt-5 w-full cursor-not-allowed rounded-lg border border-white/[0.06] bg-zinc-900 py-2 text-xs font-medium text-zinc-500"
-            >
-              Microsoft Store — Coming Soon
-            </button>
           </div>
-
-          <div className="rounded-xl border border-white/[0.08] bg-[#0B0D12] p-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Smartphone className="h-5 w-5 text-indigo-400" />
-                <h3 className="text-lg font-semibold text-white">Android (IME Keyboard)</h3>
-              </div>
-              <span className="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
-                Coming Soon
-              </span>
-            </div>
-            <p className="mt-3 text-sm text-zinc-400">
-              Native Kotlin Input Method Editor with offline Tamil/English snippet typing (Milestone 3).
-            </p>
-            <button
-              type="button"
-              disabled
-              className="mt-5 w-full cursor-not-allowed rounded-lg border border-white/[0.06] bg-zinc-900 py-2 text-xs font-medium text-zinc-500"
-            >
-              Android — Coming Soon
-            </button>
+          <div className="py-2 sm:px-6 sm:py-0">
+            <p className="font-mono text-lg font-bold text-white">100%</p>
+            <p className="text-xs text-[#98A2B3]">Offline Execution</p>
+          </div>
+          <div className="py-2 sm:px-6 sm:py-0">
+            <p className="font-mono text-lg font-bold text-white">UTF-16</p>
+            <p className="text-xs text-[#98A2B3]">Tamil &amp; Unicode</p>
+          </div>
+          <div className="py-2 sm:pl-6 sm:py-0">
+            <p className="font-mono text-lg font-bold text-[#F59E42]">₹99</p>
+            <p className="text-xs text-[#98A2B3]">One-Time Lifetime</p>
           </div>
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="mx-auto max-w-5xl px-4">
-        <div className="mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-sky-400">Pricing</p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Free at launch. Affordable later.
-          </h2>
-          <p className="mt-2 text-sm text-zinc-400">
-            Payment collection is currently disabled. Core offline typing remains free.
-          </p>
-        </div>
+      {/* 3. How It Works — 3 Simple Steps */}
+      <section id="how-it-works" className="w-full px-5 py-20 lg:px-[4.5%]">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs font-semibold tracking-widest text-[#F59E42]">
+              HOW IT WORKS
+            </p>
+            <h2 className="mt-2 text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
+              Get started in{" "}
+              <span className="text-[#F59E42]">3 simple steps.</span>
+            </h2>
+          </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PRICING_PLANS.map((plan) => (
-            <div
-              key={plan.id}
-              className={`flex flex-col justify-between rounded-xl border p-5 ${
-                plan.id === "free"
-                  ? "border-sky-500/40 bg-sky-500/[0.04]"
-                  : "border-white/[0.07] bg-[#0B0D12]"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-semibold text-white">{plan.name}</h3>
-                  {plan.badge && (
-                    <span className="rounded bg-sky-500/15 px-2 py-0.5 text-[11px] font-medium text-sky-300">
-                      {plan.badge}
-                    </span>
-                  )}
-                </div>
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-2xl font-bold text-white">₹{plan.priceInr}</span>
-                  <span className="text-xs text-zinc-500">{plan.periodLabel}</span>
-                </div>
-                <p className="mt-2 text-xs text-zinc-400">{plan.description}</p>
-                <ul className="mt-4 space-y-2 text-xs text-zinc-300">
-                  {plan.features.map((feat) => (
-                    <li key={feat} className="flex items-center gap-2">
-                      <Check className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+          <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
+            {[
+              {
+                num: "01",
+                icon: Edit3,
+                title: "Enter your content",
+                desc: "Type or paste your text, template, Tamil content, or code.",
+              },
+              {
+                num: "02",
+                icon: AppWindow,
+                title: "Choose target app",
+                desc: "Select the Windows application where you want to type.",
+              },
+              {
+                num: "03",
+                icon: Play,
+                title: "Start automation",
+                desc: "Hit Start or press Ctrl+Alt+V and let TypeFlux type for you.",
+              },
+            ].map((s) => (
+              <div
+                key={s.num}
+                className="rounded-2xl border border-white/[0.08] bg-[#121620] p-5 transition hover:border-[#F59E42]/40"
+              >
+                <span className="inline-block rounded-md bg-[#F59E42] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B0E14]">
+                  {s.num}
+                </span>
+                <s.icon className="mt-4 h-5 w-5 text-[#CBD5E1]" />
+                <h3 className="mt-3 text-base font-semibold text-white">{s.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#98A2B3]">{s.desc}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
+      {/* 4. Features Section — 3D Illuminated Mechanical Keycap + 2x3 Grid */}
+      <section id="features" className="w-full border-t border-white/[0.06] bg-[#0E121B] py-24">
+        <div className="grid w-full items-center gap-14 px-5 lg:grid-cols-12 lg:px-[4.5%]">
+          {/* Left: Photorealistic 3D Illuminated Mechanical Keycap Render */}
+          <div className="lg:col-span-4">
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0E14] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+              <img
+                src="/typeflux-keycap.jpg"
+                alt="TypeFlux 3D illuminated mechanical keycap"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E121B]/60 via-transparent to-transparent" />
+            </div>
+          </div>
+
+          {/* Right: 6 Features Grid */}
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs font-semibold tracking-widest text-[#F59E42]">
+              FEATURES
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              Built for productivity and everyday automation.
+            </h2>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  icon: Zap,
+                  title: "Smart Typing Automation",
+                  desc: "Automate repetitive typing with saved templates and Ctrl+Alt+V clipboard mode.",
+                },
+                {
+                  textIcon: "தழ்",
+                  title: "Tamil & Unicode Support",
+                  desc: "Type in Tamil and any Unicode language with native UTF-16 accuracy.",
+                },
+                {
+                  icon: Code2,
+                  title: "Code & Template Insertion",
+                  desc: "Insert code snippets with Auto-Indent IDE mode and clean line breaks.",
+                },
+                {
+                  icon: Gauge,
+                  title: "Adjustable Typing Speed",
+                  desc: "Control min/max millisecond delays and natural punctuation pauses.",
+                },
+                {
+                  icon: Monitor,
+                  title: "Works Completely Offline",
+                  desc: "No internet required. Your text and clipboard stay on your device.",
+                },
+                {
+                  icon: Power,
+                  title: "Emergency Stop",
+                  desc: "Instantly halt typing anytime with Shift + Esc or automatic focus-loss stop.",
+                },
+              ].map((f) => (
+                <div key={f.title} className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F59E42]/25 bg-[#F59E42]/10 text-[#F59E42]">
+                    {f.icon ? (
+                      <f.icon className="h-4 w-4" />
+                    ) : (
+                      <span className="text-xs font-bold">{f.textIcon}</span>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-white">{f.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#98A2B3]">{f.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4.5 Comparison Matrix */}
+      <section className="w-full border-t border-white/[0.06] py-20">
+        <div className="w-full px-5 lg:px-[4.5%]">
+          <div className="mb-10 max-w-2xl">
+            <p className="font-mono text-xs font-semibold tracking-widest text-[#F59E42]">
+              WHY TYPEFLUX
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              Engineered beyond legacy auto-typers.
+            </h2>
+          </div>
+          <ComparisonTable />
+        </div>
+      </section>
+
+      {/* 5. Download & ₹50 One-Time Lifetime Pricing */}
+      <section id="pricing" className="w-full border-t border-white/[0.06] py-24">
+        <div id="download" className="w-full px-5 lg:px-[4.5%]">
+          <div className="grid items-center gap-10 rounded-3xl border border-white/[0.08] bg-[#121620] p-8 sm:p-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs font-semibold tracking-widest text-[#F59E42]">
+                LIFETIME LICENSE
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+                Pay once. Own it for life.
+              </h2>
+              <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-[#98A2B3]">
+                No monthly subscriptions, no annual renewals. Download TypeFlux v1.2.0 from the
+                Microsoft Store and unlock lifetime access for ₹99 one-time.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="https://rzp.io/rzp/5dzDWEe"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#F59E42] px-6 py-3 text-sm font-semibold text-[#0B0E14] shadow-lg shadow-[#F59E42]/20 transition hover:bg-[#F7AE5C]"
+                >
+                  Buy Lifetime License — ₹99
+                </a>
+                <a
+                  href="https://apps.microsoft.com/detail/9PNVLPJQCSC0"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/[0.14] bg-[#0B0E14] px-5 py-3 text-sm font-semibold text-white transition hover:border-[#F59E42]/40"
+                >
+                  <Monitor className="h-4 w-4 text-[#F59E42]" />
+                  Microsoft Store
+                </a>
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B0E14]/60 px-5 py-3 text-sm font-medium text-[#98A2B3]"
+                >
+                  <Smartphone className="h-4 w-4" />
+                  Android — Coming Soon
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#F59E42]/30 bg-[#0B0E14] p-7 lg:col-span-5">
+              <div className="flex items-baseline justify-between border-b border-white/[0.08] pb-4">
+                <span className="text-sm font-semibold text-white">Lifetime Access</span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-mono text-3xl font-bold text-[#F59E42]">₹99</span>
+                  <span className="text-xs text-[#98A2B3]">one-time</span>
+                </div>
+              </div>
+              <ul className="mt-5 space-y-2.5 text-xs text-[#CBD5E1]">
+                {[
+                  "Full offline Windows 10/11 typing engine",
+                  "Tamil (தமிழ்) & Unicode UTF-16 support",
+                  "Human, Code IDE, Tamil & Clean profiles",
+                  "Global hotkeys & Shift + Esc emergency stop",
+                  "Transferable license key via Supabase",
+                ].map((feat) => (
+                  <li key={feat} className="flex items-center gap-2.5">
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#F59E42]" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="https://rzp.io/rzp/5dzDWEe"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 block w-full rounded-xl bg-[#F59E42] py-2.5 text-center text-xs font-semibold text-[#0B0E14] shadow-md shadow-[#F59E42]/20 transition hover:bg-[#F7AE5C]"
+              >
+                Buy Lifetime License — ₹99
+              </a>
               <button
                 type="button"
-                disabled={!plan.checkoutEnabled || !MONETIZATION_CONFIG.paymentCollectionEnabled}
-                className="mt-5 w-full cursor-not-allowed rounded-lg border border-white/[0.06] bg-zinc-900 py-2 text-xs font-medium text-zinc-500"
+                onClick={() => onNavigate("docs")}
+                className="mt-2.5 w-full rounded-xl border border-white/[0.1] bg-[#121620] py-2 text-xs font-medium text-[#98A2B3] transition hover:text-white"
               >
-                {plan.id === "free" ? "Free at Launch" : "Payments Disabled"}
+                Read Documentation
               </button>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-5xl px-4">
-        <div className="mb-8 flex items-end justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-sky-400">FAQ</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">Common Questions</h2>
+      {/* 6. Interactive FAQ Accordion */}
+      <section id="faq" className="w-full border-t border-white/[0.06] bg-[#0E121B] py-24">
+        <div className="grid w-full gap-10 px-5 lg:grid-cols-12 lg:px-[4.5%]">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs font-semibold tracking-widest text-[#F59E42]">FAQ</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              Common questions.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#98A2B3]">
+              Everything you need to know about offline privacy, Tamil Unicode support, and the ₹99
+              Lifetime license.
+            </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate("docs")}
-            className="text-xs font-medium text-sky-400 hover:underline"
-          >
-            Full Documentation →
-          </button>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {[
-            {
-              q: "Does TypeFlux send my keystrokes to the cloud?",
-              a: "No. Everything runs 100% locally on your device with zero telemetry or keystroke logging.",
-            },
-            {
-              q: "Does it support Tamil (தமிழ்) and Unicode?",
-              a: "Yes. UTF-16 Unicode injection types Tamil and multilingual scripts accurately.",
-            },
-            {
-              q: "How do I stop typing immediately?",
-              a: "Press Shift + Esc anywhere, or click Stop. Typing also halts if the target window loses focus.",
-            },
-            {
-              q: "When is the Microsoft Store release?",
-              a: "We are completing Partner Center registration and private beta testing first.",
-            },
-          ].map((item) => (
-            <div key={item.q} className="rounded-xl border border-white/[0.07] bg-[#0B0D12] p-5">
-              <h3 className="text-sm font-semibold text-white">{item.q}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{item.a}</p>
-            </div>
-          ))}
+          <div className="lg:col-span-8">
+            <FaqAccordion />
+          </div>
         </div>
       </section>
     </div>

@@ -1,7 +1,91 @@
 @import "tailwindcss";
 
+:root {
+  --navbar-height: 68px;
+  --bg-canvas: #0b0e14;
+  --bg-surface: #121620;
+  --bg-elevated: #181d2a;
+  --text-primary: #f5f7fa;
+  --text-secondary: #98a2b3;
+  --accent-amber: #f59e42;
+  --accent-amber-hover: #f7ae5c;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* 3D Laptop Perspective Stage */
+.stage-3d {
+  perspective: 1400px;
+}
+
+.laptop-3d {
+  transform: rotateY(-7deg) rotateX(3deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.laptop-3d:hover {
+  transform: rotateY(-2deg) rotateX(1deg);
+}
+
+/* 3D Illuminated Mechanical Keycap */
+.keycap-stage {
+  perspective: 900px;
+}
+
+.keycap-grid-3d {
+  transform: rotateX(38deg) rotateZ(-22deg);
+  transform-style: preserve-3d;
+}
+
+.keycap-glow {
+  box-shadow:
+    0 12px 0 #1c1612,
+    0 18px 36px rgba(245, 158, 66, 0.45),
+    inset 0 1px 1px rgba(255, 220, 175, 0.55),
+    inset 0 -3px 12px rgba(245, 158, 66, 0.35);
+}
+
+.keycap-dark {
+  box-shadow:
+    0 10px 0 #090b10,
+    0 16px 24px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .laptop-3d,
+  .laptop-3d:hover {
+    transform: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
   }
 }

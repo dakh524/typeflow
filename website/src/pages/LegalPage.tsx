@@ -19,16 +19,16 @@ export function LegalPage({ type }: { type: "privacy" | "terms" | "refund" }) {
     refund: {
       title: "Refund Policy",
       body: [
-        "TypeFlux is currently 100% free during launch; no payments are collected.",
-        "When optional paid passes are introduced in the future, a clear, fair refund policy will apply before any checkout is enabled.",
+        "TypeFlux Lifetime licenses are a one-time ₹99 purchase with zero recurring charges.",
+        "If you experience a verified technical issue that we cannot resolve, contact support@dakhedusolutions.in within 7 days of purchase.",
       ],
     },
   }[type];
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-16">
-      <h1 className="text-3xl font-extrabold text-white">{content.title}</h1>
-      <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-6 text-sm leading-relaxed text-slate-300">
+      <h1 className="text-3xl font-bold tracking-tight text-[#0D1117]">{content.title}</h1>
+      <div className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-7 text-sm leading-relaxed text-[#525B6A]">
         {content.body.map((p) => (
           <p key={p}>{p}</p>
         ))}
